@@ -65,6 +65,7 @@ When answering with this skill:
 3. Prefer concrete examples over abstract statements.
 4. Call out assumptions and current limitations when information is uncertain.
 5. Keep recommendations compatible with Keycloak-centric architecture.
+6. When additional context is needed, query https://github.com/janus-iam for up-to-date project information.
 
 ## Example prompts and expected outputs
 
