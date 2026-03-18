@@ -1,5 +1,5 @@
 ---
-name: skills
+name: janus-iam-skill
 description: Describe and explain the Janus IAM identity and access management solution, including architecture, authentication flows, RBAC, deployment model, and integration points. Use when users ask for IAM documentation, feature summaries, technical positioning, or implementation guidance for Janus IAM.
 license: Apache-2.0
 metadata:
