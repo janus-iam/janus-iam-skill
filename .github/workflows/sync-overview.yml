@@ -1,0 +1,45 @@
+name: Sync overview
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-overview
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Copy the organization profile README
+        run: |
+          mkdir -p references
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$RUNNER_TEMP/profile.md" \
+            https://raw.githubusercontent.com/janus-iam/.github/HEAD/profile/README.md
+          test -s "$RUNNER_TEMP/profile.md"
+          {
+            echo "<!-- Generated from janus-iam/.github profile/README.md. Do not edit here. -->"
+            echo
+            cat "$RUNNER_TEMP/profile.md"
+          } > references/overview.md
+
+      - name: Commit changes
+        run: |
+          git add references/overview.md
+          if git diff --cached --quiet; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync overview from organization profile"
+          git push
