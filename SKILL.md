@@ -1,10 +1,10 @@
 ---
 name: janus-iam-skill
-description: Describe and explain the Janus IAM identity and access management solution, including architecture, authentication flows, RBAC, deployment model, and integration points. Use when users ask for IAM documentation, feature summaries, technical positioning, or implementation guidance for Janus IAM.
+description: Describe and explain the Janus IAM identity and access management solution, including architecture, authentication flows, access control, deployment model, and integration points. Use when users ask for IAM documentation, feature summaries, technical positioning, or implementation guidance for Janus IAM.
 license: Apache-2.0
 metadata:
   author: janus-iam
-  version: "1.1"
+  version: "1.2"
   product: janus-iam
 ---
 
@@ -20,7 +20,7 @@ Use this skill when a request is about:
 
 - Janus IAM overview or product positioning
 - Authentication and authorization design
-- RBAC model and permissions strategy
+- Access control and permissions strategy
 - SSO and identity provider integrations
 - Keycloak-based architecture and operations
 - Multi-cloud, multi-region IAM deployment
@@ -28,33 +28,18 @@ Use this skill when a request is about:
 ## Core capabilities
 
 - Explain Janus IAM value proposition and architecture in plain or technical language.
-- Summarize key IAM features (MFA, RBAC, SSO, account lifecycle).
-- Describe system boundaries between the monorepo apps and external infrastructure.
+- Summarize the key features listed in the overview.
+- Describe system boundaries between the Janus repositories and Keycloak.
 - Provide practical integration guidance for applications consuming Janus IAM.
 - Tailor responses for different audiences (developer, architect, product stakeholder).
 
 ## Product context
 
-Janus IAM aims to be a vendor-neutral, centralized identity platform that can serve as a single source of truth for user identities and access policies across multiple applications.
+Read [references/overview.md](references/overview.md) before answering. It is the only source in this skill for Janus features, architecture and repositories.
 
-### Key features
-
-- Multi-factor authentication (MFA): TOTP, email verification, recovery paths, and extensible factors.
-- Role-based access control (RBAC): fine-grained permissions for applications and teams.
-- SSO integrations: support for external identity providers.
-- User-centric account management experience with stats for security posture and prevention.
-- High-availability strategy with multi-cloud and multi-region objectives.
-
-### Architecture summary
-
-- Main codebase: [Janus IAM monorepo](https://github.com/janus-iam/monorepo)
-- Includes:
-  - Landing page
-  - User account management application (frontend + backend with tRPC)
-  - Integration with Keycloak Admin API for identity and permissions management
-- External components:
-  - Keycloak deployment on Kubernetes with PostgreSQL, backup, and replication
-  - Infrastructure-as-code module: https://github.com/janus-iam/keycloak-conf-as-code
+- Present items under "What we hope to achieve" as roadmap, never as available features.
+- For details on a component, read the README of its repository, linked in the overview.
+- The overview is copied from the [organization profile](https://github.com/janus-iam/.github/blob/HEAD/profile/README.md). Change it there, not here.
 
 ## Response guidelines
 
@@ -76,8 +61,8 @@ Input: "Give me a quick overview of Janus IAM for a CTO."
 Expected output style:
 
 - 5-8 bullet executive summary
-- Core benefits: centralized identity, RBAC, SSO, security posture
-- Brief deployment note (Kubernetes, multi-region goal)
+- Core benefits, taken from the key features in the overview
+- Brief deployment note, separating what runs today from the roadmap
 
 ### Example 2
 
@@ -85,7 +70,7 @@ Input: "How should I integrate my app with Janus IAM?"
 
 Expected output style:
 
-- Integration steps (auth flow, token handling, role mapping)
+- Integration steps (auth flow, token handling, requested scopes)
 - Required dependencies and APIs (Keycloak/trust boundary)
 - Security best practices and common pitfalls
 
